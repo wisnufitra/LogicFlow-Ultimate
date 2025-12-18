@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogicFlow Ultimate | CAD Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fas fa-microchip"></i>
+                <div>
+                    <span>LOGICFLOW</span>
+                    <small class="pro-badge">ULTIMATE</small>
+                </div>
+            </div>
+
+            <div class="scroll-area">
+                <div class="cat-title">I/O COMPONENTS</div>
+                <div class="tool-item" draggable="true" ondragstart="drag(event)" data-type="SWITCH">
+                    <i class="fas fa-toggle-on text-green"></i> Switch (Input)
+                </div>
+                <div class="tool-item" draggable="true" ondragstart="drag(event)" data-type="CLOCK">
+                    <i class="fas fa-clock text-blue"></i> Clock Pulse (1Hz)
+                </div>
+                <div class="tool-item" draggable="true" ondragstart="drag(event)" data-type="BULB">
+                    <i class="far fa-lightbulb text-yellow"></i> LED (Output)
+                </div>
+
+                <div class="cat-title">BASIC GATES</div>
+                <div class="tool-item" draggable="true" ondragstart="drag(event)" data-type="AND">
+                    <div class="symbol">D</div> AND Gate
+                </div>
+                <div class="tool-item" draggable="true" ondragstart="drag(event)" data-type="OR">
+                    <div class="symbol">)</div> OR Gate
+                </div>
+                <div class="tool-item" draggable="true" ondragstart="drag(event)" data-type="NOT">
+                    <div class="symbol">▶</div> NOT Gate
+                </div>
+
+                <div class="cat-title">ADVANCED GATES</div>
+                <div class="tool-item" draggable="true" ondragstart="drag(event)" data-type="NAND">
+                    <div class="symbol">D°</div> NAND Gate
+                </div>
+                <div class="tool-item" draggable="true" ondragstart="drag(event)" data-type="NOR">
+                    <div class="symbol">)°</div> NOR Gate
+                </div>
+                <div class="tool-item" draggable="true" ondragstart="drag(event)" data-type="XOR">
+                    <div class="symbol">))</div> XOR Gate
+                </div>
+                <div class="tool-item" draggable="true" ondragstart="drag(event)" data-type="XNOR">
+                    <div class="symbol">))°</div> XNOR Gate
+                </div>
+
+                <div class="cat-title">MEMORY / SEQUENTIAL</div>
+                <div class="tool-item" draggable="true" ondragstart="drag(event)" data-type="JKFF">
+                    <i class="fas fa-memory"></i> JK Flip-Flop
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-action btn-save" onclick="saveCircuit()"><i class="fas fa-save"></i> SAVE</button>
+                <button class="btn-action btn-load" onclick="loadCircuit()"><i class="fas fa-folder-open"></i> LOAD</button>
+                <button class="btn-action btn-clear" onclick="clearCanvas()"><i class="fas fa-trash"></i> CLEAR</button>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <div class="toolbar">
+                <button onclick="resetView()" title="Reset View"><i class="fas fa-crosshairs"></i></button>
+                <div class="divider"></div>
+                <button title="Pan: Space+Drag / Middle Click"><i class="fas fa-hand-paper"></i></button>
+                <button title="Zoom: Mouse Wheel"><i class="fas fa-search-plus"></i></button>
+            </div>
+
+            <canvas id="logicCanvas"></canvas>
+            
+            <div class="status-bar">
+                <span id="coord-info">X: 0, Y: 0</span>
+                <span>ZOOM: <strong id="zoom-level">100%</strong></span>
+                <span>COMPONENTS: <strong id="comp-count">0</strong></span>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
